@@ -3,6 +3,19 @@ HookedAZ
 
 Build the maintained archive using the [pinned Jekyll workflow](preservation/JEKYLL.md).
 
+## Live S3 verification
+
+On December 9, 2026, a fresh read-only check rebuilt commit `cba1739`
+with pinned Jekyll 4.4.1 and compared every output file with the live S3
+objects by relative path and SHA-256.
+
+| Target | S3 location | Files matched | Proposed uploads | Proposed deletions |
+| --- | --- | ---: | ---: | ---: |
+| Live | `s3://hookedaz.cronkitenewsonline.com/` | 529 of 529 | 0 | 0 |
+
+The live inventories stayed stable during verification. There were zero
+missing paths, extra paths, or hash mismatches.
+
 The maintained archive copy is [cronkite-asu/HookedAZ](https://github.com/cronkite-asu/HookedAZ). For the current S3 site, use the [preservation build and tests](preservation/README.md) and [deployment record](preservation/DEPLOYMENT.md). The historical Jekyll source below predates later deployed media updates.
 
 This repository holds the source files for the [Cronkite News HookedAZ: Tracking Heroin’s Hold on Arizona][hooked] project, which launched Jan. 13, 2015.
