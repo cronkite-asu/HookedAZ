@@ -1,5 +1,5 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
 <script src="js/d3.min.js"></script>
 <script src="js/c3.min.js"></script>
@@ -27,12 +27,13 @@ body{
 <link rel="stylesheet" href="css/c3.css">
 <meta charset="UTF-8">
 <title>OD Data Vis</title>
+<link rel="stylesheet" href="/assets/archive.css">
 </head>
 
-<body>
-    <div style="margin-top:100px">
-      <span class ="tag" id = "race">View By Race</span>
-      <span class ="tag" id = "gender">View By Gender</span>
+<body><h1 class="archive-map-title">Heroin emergency-room cases in Arizona, 2009–2013</h1>
+    <div class="archive-chart-controls" style="margin-top:1rem">
+      <button type="button" class="tag" id="race" aria-pressed="true">View By Race</button>
+      <button type="button" class="tag" id="gender" aria-pressed="false">View By Gender</button>
    </div>
   <div id = "chart" style = "margin-top:100px"></div>
 
@@ -49,6 +50,7 @@ body{
    
     var chart = c3.generate({
     bindto: '#chart',
+ transition: {duration: window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 350},
     data: {
       columns:[data.year,data.latino,data.white,data.other,data.total],
 	  x:"year",
@@ -70,6 +72,7 @@ body{
 
 
 	$("#gender").click(function(){
+ $("#gender").attr("aria-pressed","true"); $("#race").attr("aria-pressed","false");
 		chart.load({
 			
 			unload:["White","Hispanic or Latino","Other",],
@@ -79,6 +82,7 @@ body{
 
 		})
     $("#race").click(function(){
+ $("#race").attr("aria-pressed","true"); $("#gender").attr("aria-pressed","false");
 		chart.load({
 			unload:["Male","Female"],
             columns:[data.latino, data.white, data.other, data.total],
@@ -89,5 +93,5 @@ body{
 
 		
   </script>
-</body>
+<details class="archive-tables"><summary>Read race and gender data as a table</summary><div class="archive-table-scroll"><table class="archive-table"><caption>Heroin emergency-room cases in Arizona, 2009–2013</caption><thead><tr><th scope="col">Year</th><th scope="col">Total</th><th scope="col">Female</th><th scope="col">Male</th><th scope="col">Hispanic Or Latino</th><th scope="col">White</th><th scope="col">Other</th></tr></thead><tbody><tr><th scope="row">2009</th><td>277</td><td>63</td><td>214</td><td>53</td><td>203</td><td>21</td></tr><tr><th scope="row">2010</th><td>315</td><td>56</td><td>259</td><td>53</td><td>240</td><td>22</td></tr><tr><th scope="row">2011</th><td>413</td><td>114</td><td>299</td><td>58</td><td>329</td><td>25</td></tr><tr><th scope="row">2012</th><td>481</td><td>132</td><td>349</td><td>82</td><td>375</td><td>24</td></tr><tr><th scope="row">2013</th><td>561</td><td>171</td><td>390</td><td>90</td><td>438</td><td>33</td></tr></tbody></table></div></details></body>
 </html>

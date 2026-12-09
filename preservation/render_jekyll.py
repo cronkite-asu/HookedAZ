@@ -3,8 +3,9 @@
 
 import hashlib
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
+import shutil
 import subprocess
 import tempfile
 
@@ -42,19 +43,31 @@ def load_manifest():
             raise ValueError(f"Invalid manifest entry: {line}")
         expected[key] = digest
 
+    if len(expected) != 529:
+        raise ValueError("Expected 529 publication paths")
     return expected
 
 
 def main():
     expected = load_manifest()
-    source = ROOT / "publication"
-    if source.is_symlink() or ARTIFACTS.is_symlink() or CANDIDATE.is_symlink():
-        raise ValueError("Publication and build directories must not be symbolic links")
-    verify(source, expected)
+    if ARTIFACTS.is_symlink() or CANDIDATE.is_symlink():
+        raise ValueError("Build directories must not be symbolic links")
     ARTIFACTS.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(prefix="jekyll-", dir=ARTIFACTS) as temp:
         staging = Path(temp)
+        source = staging / "source"
         output = staging / "output"
+        for key in expected:
+            relative = PurePosixPath(key)
+            if relative.is_absolute() or relative.as_posix() != key or ".." in relative.parts:
+                raise ValueError(f"Unsafe publication path: {key}")
+            selected = ROOT / relative
+            if not selected.is_file() or selected.resolve() != selected:
+                raise ValueError(f"Missing or unsafe publication file: {key}")
+            destination = source / relative
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(selected, destination)
+        verify(source, expected)
         subprocess.run(
             ["bundle", "exec", "jekyll", "build", "--safe", "--strict_front_matter",
              "--source", str(source), "--destination", str(output),

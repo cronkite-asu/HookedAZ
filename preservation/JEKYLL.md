@@ -8,14 +8,14 @@ bundle install
 python3 preservation/render_jekyll.py
 ```
 
-Jekyll stages the verified publication tree in `publication/` using
-`preservation/jekyll.yml`. The builder compares every path and SHA-256 with
-`preservation/jekyll-primary.sha256` before promoting the 529-file output
+The builder stages the repository-root publication paths listed in
+`preservation/jekyll-primary.sha256` and runs Jekyll with
+`preservation/jekyll.yml`. It verifies every output path and SHA-256 before promoting the 529-file output
 to `.preservation-artifacts/jekyll-candidate/`. Only that candidate is
 intended for release.
 
-The historical Jekyll templates remain at the repository root. Build the
-archive with the command above to preserve its verified publication bytes.
+The historical authoring tree is preserved under
+`preservation/historical-jekyll/`.
 
 For a guarded release, run the existing preservation validator against the
 Jekyll candidate and the verified original 527-object baseline. See the

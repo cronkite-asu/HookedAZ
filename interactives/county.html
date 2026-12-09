@@ -1,5 +1,5 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
 <style>
  body { margin:0; padding:0; }
@@ -31,10 +31,12 @@
 <link rel="stylesheet" href="css/leaflet.css">
 <meta charset="UTF-8">
 <title>counties</title>
+<link rel="stylesheet" href="/assets/archive.css">
 </head>
 
 <body>
-<div id="county"></div>
+<h1 class="archive-map-title">Arizona counties overdose cases, 2009–2013</h1>
+<div id="county" class="archive-map" role="region" aria-label="Arizona counties interactive map"></div>
 <script src="js/leaflet.js"></script>
 <script src="data/az1.js"></script>
 <script src='https://api.tiles.mapbox.com/mapbox.js/plugins/leaflet-fullscreen/v0.0.3/Leaflet.fullscreen.min.js'></script>
@@ -44,8 +46,9 @@
 
 		var map = L.map('county').setView([34.553122,-111.709870],7);
 
-		L.tileLayer('http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+		L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
 			maxZoom: 18,
+ attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
 		}).addTo(map);
 
 
@@ -154,19 +157,15 @@
 			div.innerHTML = labels.join('<br>');
 			return div;
 		};
-		var geoJsonLayer = L.geoJson(az, {
-			onEachFeature: function (feature, layer) {
-				var popupText = '<h4>'+feature.properties.name+'</h4><p>Overdose cases:'+feature.properties.Overdose+'</p>';
-				layer.bindPopup(feature.properties.Overdose);
-				layer.bindPopup(popupText);
-			}
-		});
-		markers.addLayer(geoJsonLayer);
 
 		legend.addTo(map);
 		L.control.fullscreen().addTo(map);
 
 	
 </script>
-</body>
+<script>
+window.archiveResizeMap = function () { if (window.map && typeof window.map.invalidateSize === 'function') window.map.invalidateSize(false); };
+window.addEventListener('resize', window.archiveResizeMap);
+window.addEventListener('load', window.archiveResizeMap);
+</script><details class="archive-tables"><summary>Read arizona counties data as a table</summary><div class="archive-table-scroll"><table class="archive-table"><caption>Arizona counties — overdose cases, 2009–2013</caption><thead><tr><th scope="col">Location</th><th scope="col">Reported cases</th></tr></thead><tbody><tr><th scope="row">Apache</th><td>fewer than 11</td></tr><tr><th scope="row">Cochise</th><td>28</td></tr><tr><th scope="row">Coconino</th><td>fewer than 11</td></tr><tr><th scope="row">Gila</th><td>fewer than 11</td></tr><tr><th scope="row">Graham</th><td>fewer than 11</td></tr><tr><th scope="row">Greenlee</th><td>fewer than 11</td></tr><tr><th scope="row">La Paz</th><td>fewer than 11</td></tr><tr><th scope="row">Maricopa</th><td>1240</td></tr><tr><th scope="row">Mohave</th><td>44</td></tr><tr><th scope="row">Navajo</th><td>fewer than 11</td></tr><tr><th scope="row">Pima</th><td>572</td></tr><tr><th scope="row">Pinal</th><td>35</td></tr><tr><th scope="row">Santa Cruz</th><td>fewer than 11</td></tr><tr><th scope="row">Yavapai</th><td>40</td></tr><tr><th scope="row">Yuma</th><td>16</td></tr></tbody></table></div><p>Source: Cronkite News analysis of Arizona Hospital Discharge Data, 2009–2013. Original labels and suppression values are retained.</p></details></body>
 </html>
