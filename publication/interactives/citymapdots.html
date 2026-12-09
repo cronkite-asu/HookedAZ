@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>#map { position:absolute; top:0; bottom:0; width:100%; }</style>
+	<title>hospitals</title>
+
+	<link rel="stylesheet" href="css/leaflet.css" />
+	<script src="js/leaflet.js"></script>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="css/screen.css" />
+
+	<link rel="stylesheet" href="css/MarkerCluster.css" />
+	<link rel="stylesheet" href="css/MarkerCluster.Default.css" />
+	<script src="js/leaflet.markercluster-src.js"></script>
+    <script src='https://api.tiles.mapbox.com/mapbox.js/plugins/leaflet-fullscreen/v0.0.3/Leaflet.fullscreen.min.js'></script>
+<link href='https://api.tiles.mapbox.com/mapbox.js/plugins/leaflet-fullscreen/v0.0.3/leaflet.fullscreen.css' rel='stylesheet' />
+    <script src="data/cityDots.js"></script>
+    
+<link rel="stylesheet" href="/assets/archive.css">
+</head>
+<body>
+<h1 class="archive-map-title">Cities overdose cases, 2009–2013</h1>
+
+	<div id="map" class="archive-map" role="region" aria-label="Cities interactive map"></div>
+
+	<script type="text/javascript">
+
+
+
+		var tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+			maxZoom: 18,
+ attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+		
+		});
+
+		var map = L.map('map').addLayer(tiles);
+
+		var markers = L.markerClusterGroup();
+
+		var geoJsonLayer = L.geoJson(cities, {
+            pointToLayer: function (feature, latlng) {
+                return L.marker(latlng, {title: feature.properties.name + ': ' + feature.properties.Total + ' overdose cases',
+                    icon: L.divIcon({className: 'archive-map-marker', html: '<span aria-hidden="true">&#9679;</span>', iconSize: [24, 24], iconAnchor: [12, 12]})});
+            },
+			onEachFeature: function (feature, layer) {
+				var popupText = '<h4>'+feature.properties.name+'</h4><p>Overdose cases:'+feature.properties.Total+'</p>';
+				layer.bindPopup(feature.properties.Total);
+				layer.bindPopup(popupText);
+			}
+		});
+		markers.addLayer(geoJsonLayer);
+        
+		map.addLayer(markers);
+		map.fitBounds(markers.getBounds());
+		L.control.fullscreen().addTo(map);
+		map.setView([34.553122,-111.709870],7)
+	</script>
+<script>
+window.archiveResizeMap = function () { if (window.map && typeof window.map.invalidateSize === 'function') window.map.invalidateSize(false); };
+window.addEventListener('resize', window.archiveResizeMap);
+window.addEventListener('load', window.archiveResizeMap);
+</script><details class="archive-tables"><summary>Read cities data as a table</summary><div class="archive-table-scroll"><table class="archive-table"><caption>Cities — overdose cases, 2009–2013</caption><thead><tr><th scope="col">Location</th><th scope="col">Reported cases</th></tr></thead><tbody><tr><th scope="row">Casa Grande</th><td>12</td></tr><tr><th scope="row">Chandler</th><td>75</td></tr><tr><th scope="row">Gilbert</th><td>92</td></tr><tr><th scope="row">Glendale</th><td>94</td></tr><tr><th scope="row">Goodyear</th><td>34</td></tr><tr><th scope="row">Havasu City</th><td>12</td></tr><tr><th scope="row">Kingman</th><td>20</td></tr><tr><th scope="row">Mesa</th><td>277</td></tr><tr><th scope="row">Phoenix</th><td>431</td></tr><tr><th scope="row">Prescott</th><td>24</td></tr><tr><th scope="row">Prescott Valley</th><td>15</td></tr><tr><th scope="row">Scottsdale</th><td>93</td></tr><tr><th scope="row">Sierra Vista</th><td>23</td></tr><tr><th scope="row">Sun City</th><td>13</td></tr><tr><th scope="row">Tempe</th><td>116</td></tr><tr><th scope="row">Tucson</th><td>566</td></tr><tr><th scope="row">Yuma</th><td>16</td></tr></tbody></table></div><p>Source: Cronkite News analysis of Arizona Hospital Discharge Data, 2009–2013. Original labels and suppression values are retained.</p></details></body>
+</html>

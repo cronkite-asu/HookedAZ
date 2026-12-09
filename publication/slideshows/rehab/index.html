@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+		<title>Galleria</title>
+		    <script src="/assets/js/jquery.min.js"></script>
+		<script src="/assets/js/galleria-1.4.2.min.js"></script>
+		<link href="/slideshows/-style.css" rel="stylesheet">
+	<link rel="stylesheet" href="/assets/archive.css">
+</head>
+
+<body>
+
+<style type="text/css">
+@media (min-width: 768px) {
+	.gallery {
+		height: 600px;
+	}
+	
+}
+
+@media (max-width: 767px) {
+	.gallery {
+		height:370px;
+	}
+
+}
+@media (min-width: 992px) {
+	.gallery {
+		height: 670px;
+	}
+}
+@media (min-width: 1200px) {
+	.gallery {
+		height: 770px;
+	}
+}                 
+</style>
+
+
+<div class="gallery"></div>
+<!-- <div class="gallery-caption caption"></div> -->
+<p class="gallerycaption"></p>
+<script>
+    $.getJSON('/slideshows/rehab/rehab.json', function(data) {
+		Galleria.run('.gallery', {
+			dataSource: data
+		});
+		Galleria.ready(function() {
+			console.log("in galleria ready");
+			var gallery = this, data;
+			this.bind('image', function(e) {
+			data = e.galleriaData;
+			$('.gallerycaption').html( data.description );
+		});
+		
+	});
+			Galleria.ready(function(options) {
+			var galleria = this;
+			galleria.bind('fullscreen_enter', function(e) {
+				$('.galleria-info-description').css('display','inline');
+			});
+		});
+		Galleria.configure({
+		_showFullscreen: false,
+		_showPopout: false
+	});
+
+		
+Galleria.ready(function(options) {
+			var galleria = this;
+			galleria.bind('fullscreen_exit', function(e) {
+				$('.galleria-info-description').css('display','none');
+			});
+		});
+	
+	
+	
+	}).fail (function() {
+		console.log("JSON gallery load failed.");
+	});
+</script>
+
+		<script>
+			// Load the Twelve theme
+			Galleria.loadTheme('/twelve/galleria.twelve.min.js');
+			//Galleria.loadTheme('/classic/galleria.classic.min.js');
+    </script>
+<details class="archive-alternative archive-gallery"><summary>Photo descriptions and accessible image list</summary><figure><img loading="lazy" src="/slideshows/rehab/rehab_01-i.jpg" alt="The methadone dosing window at Southwest Behavioral Clinic on 7th Ave. is open from 6 a.m.-12 p.m. Photo by Evonne Ermey/Cronkite News"><figcaption>The methadone dosing window at Southwest Behavioral Clinic on 7th Ave. is open from 6 a.m.-12 p.m. Photo by Evonne Ermey/Cronkite News</figcaption></figure><figure><img loading="lazy" src="/slideshows/rehab/rehab_02-i.jpg" alt="Nurses pass methadone to a client through the Clinic’s methadone dispensing window. This client arrived with her daughter. Photo by Evonne Ermey/Cronkite News"><figcaption>Nurses pass methadone to a client through the Clinic’s methadone dispensing window. This client arrived with her daughter. Photo by Evonne Ermey/Cronkite News</figcaption></figure><figure><img loading="lazy" src="/slideshows/rehab/rehab_03-i.jpg" alt="Nurses Janette Vidari and Kaylynne Hall wait behind the wrought iron window of Southwest Behavioral’s methadone dosing window to administer medication to clients. Photo by Evonne Ermey/Cronkite News"><figcaption>Nurses Janette Vidari and Kaylynne Hall wait behind the wrought iron window of Southwest Behavioral’s methadone dosing window to administer medication to clients. Photo by Evonne Ermey/Cronkite News</figcaption></figure><figure><img loading="lazy" src="/slideshows/rehab/rehab_04-i.jpg" alt="Methadone, a highly regulated form of opioid-assisted therapy for addiction treatment, is dispensed by machine to ensure exact dose measurement. Photo by Evonne Ermey/Cronkite News"><figcaption>Methadone, a highly regulated form of opioid-assisted therapy for addiction treatment, is dispensed by machine to ensure exact dose measurement. Photo by Evonne Ermey/Cronkite News</figcaption></figure><figure><img loading="lazy" src="/slideshows/rehab/rehab_05-i.jpg" alt="Clients at Southwest Behavioral Clinic will pass through this door to approach the clinic‘s methadone dosing station. Photo by Evonne Ermey/Cronkite News"><figcaption>Clients at Southwest Behavioral Clinic will pass through this door to approach the clinic‘s methadone dosing station. Photo by Evonne Ermey/Cronkite News</figcaption></figure><figure><img loading="lazy" src="/slideshows/rehab/rehab_06-i.jpg" alt="Nurses dispense take-home doses of methadone at Southwest Behavioral Clinic. Clients may earn take-home privileges after three months of successful drug screenings. Photo by Evonne Ermey/Cronkite News"><figcaption>Nurses dispense take-home doses of methadone at Southwest Behavioral Clinic. Clients may earn take-home privileges after three months of successful drug screenings. Photo by Evonne Ermey/Cronkite News</figcaption></figure><figure><img loading="lazy" src="/slideshows/rehab/rehab_07-i.jpg" alt="Nurses dispense take-home doses of methadone at Southwest Behavioral Clinic. Clients may earn take-home privileges after three months of successful drug screenings. Photo by Evonne Ermey/Cronkite News"><figcaption>Nurses dispense take-home doses of methadone at Southwest Behavioral Clinic. Clients may earn take-home privileges after three months of successful drug screenings. Photo by Evonne Ermey/Cronkite News</figcaption></figure></details></body<
+</html>

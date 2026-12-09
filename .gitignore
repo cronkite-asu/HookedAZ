@@ -7,3 +7,5 @@ preservation/tests/__pycache__/
 preservation/validation.json
 preservation/validation-cache-fix.json
 preservation/build/
+
+/.preservation-artifacts/

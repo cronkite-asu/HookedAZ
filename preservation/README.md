@@ -2,25 +2,26 @@
 
 This directory maintains the static 2015 HookedAZ archive for readers and archive maintainers. It is part of the maintained [cronkite-asu copy](https://github.com/cronkite-asu/HookedAZ), based on [cronkite-news/HookedAZ](https://github.com/cronkite-news/HookedAZ) `master` commit `dcc28780808f232fc51ce61e3008d6d6751ed551`.
 
-The live S3 snapshot includes media updates absent from the older Jekyll source. Use this preservation build for deployment: rebuilding the Jekyll authoring files would restore old content and video URLs. The original authoring tree is retained for historical reference; `_config.yml` excludes this maintenance directory from Jekyll output.
+The live S3 snapshot includes media updates absent from the older Jekyll source. Use the [pinned Jekyll candidate](JEKYLL.md) for release: rebuilding the Jekyll authoring files would restore old content and video URLs. The original authoring tree is retained for historical reference; `_config.yml` excludes this maintenance directory from Jekyll output.
 
 ## Build and check
 
-Use Python 3.12 or newer and Node.js. No third-party Python package or frontend build system is required. Run from the repository root:
+Use Ruby 3.4.13, Bundler 4.1.0, Python 3.12 or newer, and Node.js. Run from the repository root:
 
 ```sh
-python3 preservation/build.py --baseline ../live-s3 --output ../build
-python3 preservation/validate.py --baseline ../live-s3 --build ../build
+bundle install
+python3 preservation/render_jekyll.py
+python3 preservation/validate.py --baseline ../live-s3 --build .preservation-artifacts/jekyll-candidate
 python3 -m unittest discover -s preservation/tests -v
 node --test preservation/tests/*.test.mjs
-python3 -m http.server 8765 --bind 127.0.0.1 --directory ../build
+python3 -m http.server 8765 --bind 127.0.0.1 --directory .preservation-artifacts/jekyll-candidate
 ```
 
 The preview is at [localhost:8765](http://127.0.0.1:8765/). Stop it with Ctrl-C.
 
 `../live-s3` must be the complete original 527-object S3 snapshot, recovered from the verified backup when necessary. A loose `aws s3 sync` from the repaired production bucket is **not** the original baseline. `baseline-manifest.json` checks every original object's SHA-256 before the builder writes output. `baseline/` retains the original 110 small HTML/script/style/data/text files with byte-preserving Git attributes; binary assets remain in the complete backup. Source bucket and upstream provenance are recorded in the manifest. No original PHP or Jekyll dependencies need to run.
 
-The builder copies original objects byte for byte, transforms the HTML explicitly, and adds only `assets/archive.css` and `assets/archive.js`. The built site has 529 objects, keeps all original keys and data files, and does not replace YouTube, Vimeo, or SoundCloud source attributes. Build output and the generated validation manifest remain untracked. The validator records full build hashes, original hashes, the exact changed/added keys, and failures. Any failure blocks release.
+The historical Python transform copies original objects byte for byte, transforms the HTML explicitly, and adds only `assets/archive.css` and `assets/archive.js`. The built site has 529 objects, keeps all original keys and data files, and does not replace YouTube, Vimeo, or SoundCloud source attributes. Build output and the generated validation manifest remain untracked. The validator records full build hashes, original hashes, the exact changed/added keys, and failures. Any failure blocks release.
 
 Internal iframe URLs carry the deterministic `archive` revision from `repairs.json`. This makes repaired parent pages request fresh map, chart, gallery and effects documents when returning browsers still cache the older child HTML. Other query parameters and fragments are retained; external media URLs are unchanged. Bump `internal_frame_revision` whenever a later repair changes embedded internal HTML, and rebuild/deploy every affected parent page together with the children.
 

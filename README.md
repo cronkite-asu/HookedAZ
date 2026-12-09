@@ -1,6 +1,8 @@
 HookedAZ
 ===========
 
+Build the maintained archive using the [pinned Jekyll workflow](preservation/JEKYLL.md).
+
 The maintained archive copy is [cronkite-asu/HookedAZ](https://github.com/cronkite-asu/HookedAZ). For the current S3 site, use the [preservation build and tests](preservation/README.md) and [deployment record](preservation/DEPLOYMENT.md). The historical Jekyll source below predates later deployed media updates.
 
 This repository holds the source files for the [Cronkite News HookedAZ: Tracking Heroin’s Hold on Arizona][hooked] project, which launched Jan. 13, 2015.

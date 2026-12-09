@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>#map { position:absolute; top:0; bottom:0; width:100%; }</style>
+	<title>hospitals</title>
+
+	<link rel="stylesheet" href="css/leaflet.css" />
+	<script src="js/leaflet.js"></script>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="css/screen.css" />
+
+	<link rel="stylesheet" href="css/MarkerCluster.css" />
+	<link rel="stylesheet" href="css/MarkerCluster.Default.css" />
+	<script src="js/leaflet.markercluster-src.js"></script>
+    <script src='https://api.tiles.mapbox.com/mapbox.js/plugins/leaflet-fullscreen/v0.0.3/Leaflet.fullscreen.min.js'></script>
+<link href='https://api.tiles.mapbox.com/mapbox.js/plugins/leaflet-fullscreen/v0.0.3/leaflet.fullscreen.css' rel='stylesheet' />
+    <script src="data/hos.js"></script>
+    
+<link rel="stylesheet" href="/assets/archive.css">
+</head>
+<body>
+<h1 class="archive-map-title">Hospitals overdose cases, 2009–2013</h1>
+
+	<div id="map" class="archive-map" role="region" aria-label="Hospitals interactive map"></div>
+
+	<script type="text/javascript">
+
+
+
+		var tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+			maxZoom: 18,
+ attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+			
+		});
+
+		map = L.map('map').addLayer(tiles);
+
+		var markers = L.markerClusterGroup();
+
+		var geoJsonLayer = L.geoJson(hos, {
+            pointToLayer: function (feature, latlng) {
+                return L.marker(latlng, {title: feature.properties.name + ': ' + feature.properties.Total + ' overdose cases',
+                    icon: L.divIcon({className: 'archive-map-marker', html: '<span aria-hidden="true">&#9679;</span>', iconSize: [24, 24], iconAnchor: [12, 12]})});
+            },
+			onEachFeature: function (feature, layer) {
+				var popupText = '<h4>'+feature.properties.name+'</h4><p>Overdose cases:'+feature.properties.Total+'</p>';
+				layer.bindPopup(feature.properties.Total);
+				layer.bindPopup(popupText);
+			}
+		});
+		markers.addLayer(geoJsonLayer);
+        
+		map.addLayer(markers);
+		map.fitBounds(markers.getBounds());
+		map.setView([34.553122,-111.709870],7);
+		L.control.fullscreen().addTo(map);
+	</script>
+<script>
+window.archiveResizeMap = function () { if (window.map && typeof window.map.invalidateSize === 'function') window.map.invalidateSize(false); };
+window.addEventListener('resize', window.archiveResizeMap);
+window.addEventListener('load', window.archiveResizeMap);
+</script><details class="archive-tables"><summary>Read hospitals data as a table</summary><div class="archive-table-scroll"><table class="archive-table"><caption>Hospitals — overdose cases, 2009–2013</caption><thead><tr><th scope="col">Location</th><th scope="col">Reported cases</th></tr></thead><tbody><tr><th scope="row">SIERRA VISTA REGIONAL HEALTH CENTER</th><td>23</td></tr><tr><th scope="row">ARROWHEAD HOSPITAL</th><td>37</td></tr><tr><th scope="row">BANNER DESERT MEDICAL CENTER</th><td>126</td></tr><tr><th scope="row">BANNER GOOD SAMARITAN MEDICAL CENTER</th><td>30</td></tr><tr><th scope="row">JOHN C LINCOLN NORTH MOUNTAIN HOSPITAL</th><td>28</td></tr><tr><th scope="row">MARICOPA MEDICAL CENTER</th><td>71</td></tr><tr><th scope="row">MARYVALE HOSPITAL</th><td>46</td></tr><tr><th scope="row">PHOENIX BAPTIST HOSPITAL</th><td>31</td></tr><tr><th scope="row">JOHN C LINCOLN DEER VALLEY HOSPITAL</th><td>62</td></tr><tr><th scope="row">ST LUKE&#x27;S MEDICAL CENTER</th><td>16</td></tr><tr><th scope="row">SCOTTSDALE HEALTHCARE - OSBORN</th><td>45</td></tr><tr><th scope="row">SCOTTSDALE HEALTHCARE - SHEA</th><td>39</td></tr><tr><th scope="row">TEMPE ST LUKE&#x27;S HOSPITAL</th><td>116</td></tr><tr><th scope="row">BANNER THUNDERBIRD MEDICAL CENTER</th><td>57</td></tr><tr><th scope="row">BANNER BAYWOOD MEDICAL CENTER</th><td>39</td></tr><tr><th scope="row">BANNER BOSWELL MEDICAL CENTER</th><td>13</td></tr><tr><th scope="row">HAVASU REGIONAL MEDICAL CENTER</th><td>12</td></tr><tr><th scope="row">KINGMAN REGIONAL MEDICAL CENTER</th><td>20</td></tr><tr><th scope="row">NORTHWEST MEDICAL CENTER</th><td>56</td></tr><tr><th scope="row">CARONDELET ST JOSEPH&#x27;S HOSPITAL</th><td>123</td></tr><tr><th scope="row">CARONDELET ST MARY&#x27;S HOSPITAL</th><td>77</td></tr><tr><th scope="row">TUCSON MEDICAL CENTER</th><td>93</td></tr><tr><th scope="row">UNIVERSITY of ARIZONA MEDICAL CENTER - UNIVERSITY CAMPUS</th><td>150</td></tr><tr><th scope="row">CASA GRANDE REGIONAL MEDICAL CENTER</th><td>12</td></tr><tr><th scope="row">YAVAPAI REGIONAL MEDICAL CENTER</th><td>24</td></tr><tr><th scope="row">YUMA REGIONAL MEDICAL CENTER</th><td>16</td></tr><tr><th scope="row">MAYO CLINIC HOSPITAL</th><td>13</td></tr><tr><th scope="row">CHANDLER REGIONAL MEDICAL CENTER</th><td>75</td></tr><tr><th scope="row">ST JOSEPH&#x27;S HOSPITAL AND MEDICAL CENTER</th><td>40</td></tr><tr><th scope="row">PARADISE VALLEY HOSPITAL</th><td>56</td></tr><tr><th scope="row">WEST VALLEY HOSPITAL</th><td>34</td></tr><tr><th scope="row">UNIVERSITY of ARIZONA MEDICAL CENTER - SOUTH CAMPUS</th><td>67</td></tr><tr><th scope="row">BANNER ESTRELLA MEDICAL CENTER</th><td>33</td></tr><tr><th scope="row">YAVAPAI REGIONAL MEDICAL CENTER EAST</th><td>15</td></tr><tr><th scope="row">MERCY GILBERT MEDICAL CENTER</th><td>37</td></tr><tr><th scope="row">MOUNTAIN VISTA MEDICAL CENTER</th><td>21</td></tr><tr><th scope="row">BANNER GATEWAY MEDICAL CENTER</th><td>55</td></tr><tr><th scope="row">ARIZONA REGIONAL MEDICAL CENTER</th><td>91</td></tr></tbody></table></div><p>Source: Cronkite News analysis of Arizona Hospital Discharge Data, 2009–2013. Original labels and suppression values are retained.</p></details></body>
+</html>
