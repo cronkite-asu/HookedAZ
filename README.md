@@ -3,6 +3,9 @@ HookedAZ
 
 Build the maintained archive using the [pinned Jekyll workflow](preservation/JEKYLL.md).
 
+Use the [read-only S3 preparation workflow](preservation/JEKYLL.md#prepare-an-s3-release)
+to compare the verified build with the live archive.
+
 ## Live S3 verification
 
 On December 9, 2026, a fresh read-only check rebuilt commit `cba1739`

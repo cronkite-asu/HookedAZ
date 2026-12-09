@@ -1,0 +1,12 @@
+{
+  "account": "838637008789",
+  "profile": "csjh",
+  "region": "us-west-2",
+  "prefix": "",
+  "publishing_targets": {
+    "live": {
+      "bucket": "hookedaz.cronkitenewsonline.com",
+      "expected_current_objects": 529
+    }
+  }
+}

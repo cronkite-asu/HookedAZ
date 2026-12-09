@@ -34,7 +34,7 @@ def verify(root, expected):
         raise ValueError(f"{root}: missing={missing}, extra={extra}, SHA-256 mismatches={changed}")
 
 
-def main():
+def load_manifest():
     expected = {}
     for line in (PRESERVATION / "jekyll-primary.sha256").read_text().splitlines():
         digest, separator, key = line.partition("  ./")
@@ -42,6 +42,11 @@ def main():
             raise ValueError(f"Invalid manifest entry: {line}")
         expected[key] = digest
 
+    return expected
+
+
+def main():
+    expected = load_manifest()
     source = ROOT / "publication"
     if source.is_symlink() or ARTIFACTS.is_symlink() or CANDIDATE.is_symlink():
         raise ValueError("Publication and build directories must not be symbolic links")
