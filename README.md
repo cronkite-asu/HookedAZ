@@ -8,9 +8,9 @@ to compare the verified build with the live archive.
 
 ## Live S3 verification
 
-On December 9, 2026, a fresh read-only check rebuilt commit `cba1739`
-with pinned Jekyll 4.4.1 and compared every output file with the live S3
-objects by relative path and SHA-256.
+On December 9, 2026, the consolidated read-only workflow rebuilt commit
+`d48540f` with pinned Jekyll 4.4.1. Every output file matched the live S3
+objects by relative path and SHA-256, with zero proposed uploads or deletions.
 
 | Target | S3 location | Files matched | Proposed uploads | Proposed deletions |
 | --- | --- | ---: | ---: | ---: |
