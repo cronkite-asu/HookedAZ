@@ -16,6 +16,19 @@ objects by relative path and SHA-256.
 The live inventories stayed stable during verification. There were zero
 missing paths, extra paths, or hash mismatches.
 
+## Verified DataSync backups
+
+On December 9, 2026, every object in each backup was verified against its
+source by relative path and SHA-256.
+
+| Source target | Objects verified | DataSync backup prefix |
+| --- | ---: | --- |
+| Live | 529 | `s3://datasync-efs-shared-1.jmc.asu.edu/s3-site-backups/hookedaz/live/20261209T195439Z/` |
+
+Each backup stores payloads under `objects/`, source version IDs in
+`evidence/source-versions.json`, and checksums in `evidence/SHA256SUMS`.
+Both evidence files were read back and verified for each backup.
+
 The maintained archive copy is [cronkite-asu/HookedAZ](https://github.com/cronkite-asu/HookedAZ). For the current S3 site, use the [preservation build and tests](preservation/README.md) and [deployment record](preservation/DEPLOYMENT.md). The historical Jekyll source below predates later deployed media updates.
 
 This repository holds the source files for the [Cronkite News HookedAZ: Tracking Heroin’s Hold on Arizona][hooked] project, which launched Jan. 13, 2015.
